@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: metatrack-postgres
+    environment:
+      POSTGRES_DB: metatrack_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - metatrack_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d metatrack_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: metadata-change-tracker
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/metatrack_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: ${JWT_SECRET:-a-very-long-secret-key-for-dev-only-change-in-prod}
+      PORT: 8080
+    ports:
+      - "8080:8080"
+
+volumes:
+  metatrack_postgres_data:
