@@ -30,15 +30,6 @@ Start PostgreSQL and the application:
 docker-compose up --build
 ```
 
-Swagger UI is available at [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html).
-
-Seed users:
-
-| Username | Password |
-| --- | --- |
-| `admin` | `admin123` |
-| `user` | `user1234` |
-
 ## Authentication
 
 Register:
